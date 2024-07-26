@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"             
+             x:Class="CurrencyConverter.Views.CurrencyPage"
+             xmlns:model="clr-namespace:CurrencyConverter.Models"
+             xmlns:viewmodels="clr-namespace:CurrencyConverter.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:helper="clr-namespace:CurrencyConverter.Helpers"
+             x:DataType="viewmodels:CurrencyViewModel" >    
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False"  />
+    </Shell.BackButtonBehavior>
+    <Shell.TitleView>
+        <Grid>
+            <Label Text="{Binding Title}" 
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>            
+        </Grid>
+    </Shell.TitleView>
+
+    <ContentPage.Resources>
+    <Style x:Key="CurrencySelectionStyle" TargetType="Grid" >
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Selected">
+                        <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="Transparent" />
+                                <Setter TargetName="CheckLabel" Property="Label.IsVisible"  Value="True"/>
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="90,*">
+        <Border Margin="16, 16"                 
+                StrokeShape="RoundRectangle 12"
+                Stroke="Gray"
+                StrokeThickness="2"      
+                BackgroundColor="GhostWhite"
+                VerticalOptions="Fill">
+            
+            <SearchBar Text="{Binding SearchText}"
+                       HeightRequest="60"
+                       Placeholder="Search"
+                       FontSize="18"                       
+                       BackgroundColor="Transparent" />
+        </Border>
+
+        <CollectionView x:Name="currencyCollectionView"     
+                        ItemsSource="{Binding Currencies}"
+                        Grid.Row="1"
+                        SelectionMode="Multiple" 
+                        SelectedItems="{Binding SelectedCurrencies}" 
+                        SelectionChangedCommand="{Binding SelectionChangedCommand}"
+                        IsGrouped="True">
+                        
+            <!--<CollectionView.Behaviors>
+                <toolkit:EventToCommandBehavior   
+                    x:TypeArguments="SelectionChangedEventArgs"                    
+                    EventName="SelectionChanged"
+                    Command="{Binding SelectionChangedCommand}" />
+            </CollectionView.Behaviors>-->
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="model:CurrencyGroup">
+                    <HorizontalStackLayout Padding="30,8">
+                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:Currency">
+                    <Grid ColumnDefinitions="80,*,50" 
+                          Padding="10,8" 
+                          HeightRequest="63"  
+                          Style="{StaticResource CurrencySelectionStyle}">
+                        <toolkit:AvatarView ImageSource="{Binding Image}" 
+                                            Margin="0,0"
+                                            BorderWidth="1"
+                                            BorderColor="Gainsboro"
+                                            HeightRequest="34" 
+                                            WidthRequest="34"
+                                            VerticalOptions="Center"/>
+                        <Label Grid.Column="1" FontSize="14" VerticalOptions="Center">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Code}" FontAttributes="Bold" />
+                                    <Span Text=" - " />
+                                    <Span Text="{Binding Description}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label x:Name="CheckLabel" 
+                               Grid.Column="2" 
+                               IsVisible="False"
+                               Margin="10,0"
+                               VerticalOptions="Center"
+                               Text="{x:Static helper:MaterialIcons.Check}"
+                               FontFamily="MaterialIconsOutlined" 
+                               FontSize="24" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

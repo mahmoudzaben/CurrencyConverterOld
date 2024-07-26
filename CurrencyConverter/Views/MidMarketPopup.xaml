@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="CurrencyConverter.Views.MidMarketPopup" 
+               Color="Transparent"
+               CanBeDismissedByTappingOutsideOfPopup="True">
+    <Border WidthRequest="285"
+            BackgroundColor="White"
+            Stroke="Transparent"
+            StrokeShape="RoundRectangle 16">
+        <VerticalStackLayout >
+            <Label Margin="16, 20, 16, 8" 
+                   Text="Mid-Market Rate" 
+                   FontSize="18"
+                   FontAttributes="Bold" />
+            <Label Margin="16, 0, 16, 16"    
+                   TextColor="DimGray"  
+                   FontSize="14"
+                   Text ="The mid-market rate is the mid- &#10; point between the rate a currency &#10; can be bought or sold at. These &#10; rate are not available to &#10; customers... not even we can buy &#10; currency at this rate." />
+            <BoxView HeightRequest="1"
+                     Color="Gainsboro"/>
+            <Button Text="Got it"
+                    TextColor="Blue" 
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    BorderColor="Transparent" 
+                    BackgroundColor="Transparent" 
+                    Clicked="OnGotItButtonClicked"
+                    HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </Border>
+</toolkit:Popup>

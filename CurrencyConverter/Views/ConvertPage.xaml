@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CurrencyConverter.Views.ConvertPage"
+             xmlns:models="clr-namespace:CurrencyConverter.Models"
+             xmlns:viewmodels="clr-namespace:CurrencyConverter.ViewModels"
+             xmlns:helpers="clr-namespace:CurrencyConverter.Helpers"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"             
+             x:DataType="viewmodels:ConvertViewModel">
+    <Shell.TitleView>
+        <Grid BackgroundColor="GhostWhite">
+            <Label Text="{Binding Title}" 
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+    </Shell.TitleView>
+    <ContentPage.Resources>
+        <Style x:Key="ConvertSelectionStyle" TargetType="Border" >
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal" />
+                        <VisualState x:Name="Selected">
+                            <VisualState.Setters>
+                                <Setter Property="Stroke" Value="RoyalBlue" />
+                                <Setter Property="StrokeThickness" Value="2" />
+                                <Setter Property="BackgroundColor" Value="White" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <CollectionView ItemsSource="{Binding Currencies}" 
+                    BackgroundColor="GhostWhite" 
+                    SelectionMode="Single" 
+                    SelectedItem="{Binding SelectedCurrency}">
+        
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="7" SnapPointsType="Mandatory"/>
+        </CollectionView.ItemsLayout>
+        <CollectionView.Header>
+            <HorizontalStackLayout Margin="20,0"
+                                   HeightRequest="40">
+                <Label Text="{Binding SelectedCurrency.Code}"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+        </CollectionView.Header>        
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Currency">
+                <Border Style="{StaticResource ConvertSelectionStyle}" 
+                        Margin="16,0" 
+                        BackgroundColor="White"
+                        Stroke="Gainsboro"
+                        StrokeShape="RoundRectangle 8" >
+                    <Grid ColumnDefinitions="46,40,*,3,40"
+                          HeightRequest="66" >
+                        <Border Grid.Column="0"
+                                Margin="16,0,0,4"  
+                                HeightRequest="24"
+                                WidthRequest="24"
+                                HorizontalOptions="Start"
+                                StrokeShape="RoundRectangle 12">
+                            <Image Source="{Binding Image}" />
+                        </Border>
+                        <Label Grid.Column="1" Text="{Binding Code}"
+                               Margin="8,0,0,4"
+                               FontSize="14"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"/>
+                        <VerticalStackLayout Grid.Column="2"
+                                             Padding="8,0"
+                                             HorizontalOptions="End"
+                                             VerticalOptions="Center" Spacing="3">
+                            <Label Text="€ 12.40 " 
+                                   FontAttributes="Bold"
+                                   FontSize="16"
+                                   HorizontalOptions="End"
+                                   HorizontalTextAlignment="End" />
+                            <Label Text="1 USD = 0.9304 EUR"   
+                                   TextColor="SlateGray"
+                                   FontSize="14"/>
+                        </VerticalStackLayout>
+                        <BoxView Grid.Column="3" 
+                                 Color="Gainsboro"
+                                 WidthRequest="1" />
+                        <ImageButton Grid.Column="4" Source="more_vert.png"
+                                     HeightRequest="40"
+                                     VerticalOptions="Center">
+                            <ImageButton.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="SlateGray" />
+                            </ImageButton.Behaviors>
+                        </ImageButton>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Grid ColumnDefinitions="*,*"                  
+                  Padding="16,0,16,30" >
+                <Button Grid.Column="0" 
+                        Command="{Binding GoToCurrenciesCommand}"
+                        Padding="18,0"
+                        HorizontalOptions="Start"
+                        Text="Add currency" 
+                        TextColor="RoyalBlue" 
+                        FontAttributes="Bold"
+                        ContentLayout="Left, 8"
+                        BackgroundColor="AliceBlue" >
+                    <Button.ImageSource>
+                        <FontImageSource Glyph="{x:Static helpers:MaterialIcons.Add}"
+                                         FontFamily="MaterialIconsOutlined"
+                                         Size="20"
+                                         Color="RoyalBlue"
+                                         FontAutoScalingEnabled="False" />
+                    </Button.ImageSource>                    
+                </Button>
+                
+                <HorizontalStackLayout Grid.Column="1" 
+                                       Spacing="4"
+                                       HorizontalOptions="End">
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="MidMaketTapped" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                    <Label Text="Mid-market rates" 
+                           TextColor="SlateGray"
+                           VerticalOptions="Center"/>
+                    <Label Text="&#xe88e;" 
+                           FontFamily="MaterialIconsOutlined" 
+                           FontSize="20" 
+                           TextColor="SlateGray" 
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>                
+            </Grid>
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentPage>

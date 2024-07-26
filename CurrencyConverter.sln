@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34714.143
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter", "CurrencyConverter\CurrencyConverter.csproj", "{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09FD1F10-9ECB-4D44-A8E1-6B845E69293B}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E720E219-F6AA-4F19-A5B8-AAC4B36C2245}
+	EndGlobalSection
+EndGlobal
