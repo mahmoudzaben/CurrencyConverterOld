@@ -9,24 +9,25 @@ namespace CurrencyConverter.Services
         private readonly string selectedCurrencyFilename = "SelectedCurrencyData.json";
         public CurrencyService() { }
 
-        List<Currency>? currencyList;
+        List<Currency>? currencies;
         List<Currency>? selectedCurrencies;
 
-        public async Task<List<Currency>> GetCurrencies()
+        public async Task<List<Currency>> GetCurrenciesAsync()
         {
-            if (currencyList?.Count > 0)
-                return currencyList;
+            if (currencies?.Count > 0)
+                return currencies;
 
             using var stream = await FileSystem.OpenAppPackageFileAsync("CurrencyData.json");
             using var reader = new StreamReader(stream);
             var content = await reader.ReadToEndAsync();
-            currencyList = JsonSerializer.Deserialize(content, CurrencyContext.Default.ListCurrency);
+            currencies = JsonSerializer.Deserialize(content, CurrencyContext.Default.ListCurrency);
 
-            currencyList ??= [];
-            return currencyList;
+            // if it's null or empty then there is something went wrong
+            currencies ??= [];
+            return currencies;
         }
 
-        public async Task<List<Currency>> GetSelectedCurrencies()
+        public async Task<List<Currency>> GetSelectedCurrenciesAsync()
         {
             if (selectedCurrencies?.Count > 1)
             {
@@ -43,6 +44,8 @@ namespace CurrencyConverter.Services
             selectedCurrencies ??= [];
             //  TODO: check if selected currencies equals to 1 then there is something wrong.
 
+            // reset selected currencies.
+            // TODO: it should be set by the user UI
             if (selectedCurrencies.Count <= 0)
             {
                 selectedCurrencies =
@@ -69,22 +72,14 @@ namespace CurrencyConverter.Services
 
             return selectedCurrencies;
         }
-        public async Task<bool> SetSelectedCurrencies(List<Currency> value)
+        public async Task SetSelectedCurrencies(List<Currency> value)
         {
-            bool result = false;
-
-            if (value?.Count > 1)
-            {
-                selectedCurrencies = value;
-                string jsonFilename = Path.Combine(FileSystem.Current.AppDataDirectory, selectedCurrencyFilename);
-
-                var content = JsonSerializer.Serialize(value, CurrencyContext.Default.ListCurrency);
-                await File.WriteAllTextAsync(jsonFilename, content);
-                currencyList = value;
-                result = true;
-            }
-
-            return result;
+            selectedCurrencies = value;
+            string jsonFilename = Path.Combine(FileSystem.Current.AppDataDirectory, selectedCurrencyFilename);
+            
+            var content = JsonSerializer.Serialize(value, CurrencyContext.Default.ListCurrency);
+            await File.WriteAllTextAsync(jsonFilename, content);                
+           
         }
     }
 }

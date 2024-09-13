@@ -114,14 +114,14 @@ public class ConvertPageCS : BasePageCS //ContentPage
             {
                 new Label()
                 .Bind(Label.TextProperty,
-                getter: static (ConvertViewModel vm)  => vm.SelectedCurrency.Code,
-                //getter: static (ConvertViewModel vm)  =>
-                //{
-                //    if (vm.SelectedCurrency is null)
-                //        return null;
+                //getter: static (ConvertViewModel vm)  => vm.SelectedCurrency.Code,
+                getter: static (ConvertViewModel vm)  =>
+                {
+                    if (vm.SelectedCurrency is null)
+                        return null;
 
-                //    return vm.SelectedCurrency.Code;
-                //}, 
+                    return vm.SelectedCurrency.Code;
+                },
                 handlers:
                 [
                     (vm => vm, nameof(ConvertViewModel.SelectedCurrency)),

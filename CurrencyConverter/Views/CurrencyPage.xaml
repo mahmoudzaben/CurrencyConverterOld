@@ -8,7 +8,15 @@
              xmlns:helper="clr-namespace:CurrencyConverter.Helpers"
              x:DataType="viewmodels:CurrencyViewModel" >    
     <Shell.BackButtonBehavior>
-        <BackButtonBehavior IsVisible="False"  />
+        <BackButtonBehavior Command="{Binding BackCommand}">
+            <BackButtonBehavior.IconOverride>
+                <FontImageSource Glyph="{x:Static helper:MaterialIcons.ArrowBack}"
+                                 FontFamily="MaterialIconsOutlined"   
+                                 Color="Blue"/>
+
+            </BackButtonBehavior.IconOverride>
+        </BackButtonBehavior>
+        <!--<BackButtonBehavior  IsVisible="False"  />-->
     </Shell.BackButtonBehavior>
     <Shell.TitleView>
         <Grid>
@@ -56,11 +64,11 @@
         <CollectionView x:Name="currencyCollectionView"     
                         ItemsSource="{Binding Currencies}"
                         Grid.Row="1"
-                        SelectionMode="Multiple" 
-                        SelectedItems="{Binding SelectedCurrencies}" 
-                        SelectionChangedCommand="{Binding SelectionChangedCommand}"
-                        IsGrouped="True">
-                        
+                        IsGrouped="True"
+                        SelectionMode="Multiple" >
+            <!--SelectedItems="{Binding SelectedCurrencies}" 
+                        SelectionChangedCommand="{Binding SelectionChangedCommand}">-->
+
             <!--<CollectionView.Behaviors>
                 <toolkit:EventToCommandBehavior   
                     x:TypeArguments="SelectionChangedEventArgs"                    

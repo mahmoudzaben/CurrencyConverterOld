@@ -1,4 +1,6 @@
-﻿using CurrencyConverter.Services;
+﻿using CommunityToolkit.Maui.Alerts;
+using CommunityToolkit.Maui.Core;
+using CurrencyConverter.Services;
 using CurrencyConverter.Views;
 using System.Collections.ObjectModel;
 
@@ -33,13 +35,12 @@ namespace CurrencyConverter.ViewModels
 
         async Task GetSelectedCurrenciesAsync()
         {
-            if (IsBusy)
-                return;
+            if (IsBusy) return;
 
             if (Currencies.Count != 0) 
                 Currencies.Clear();
 
-            var selectedCurrencies = await currencyService.GetSelectedCurrencies();
+            var selectedCurrencies = await currencyService.GetSelectedCurrenciesAsync();
 
             foreach (var currency in selectedCurrencies)
             {
@@ -54,7 +55,31 @@ namespace CurrencyConverter.ViewModels
         [RelayCommand]
         async Task GoToCurrencies()
         {
-            await Shell.Current.GoToAsync(nameof(CurrencyPage));
+            await Shell.Current.GoToAsync(nameof(CurrencyPage),
+                 new Dictionary<string, object>
+                 {
+                     ["SelectedCurrencies"] = Currencies
+                 });
         }
+
+        [RelayCommand]
+        async Task DeleteCurrency(object item)
+        {
+            CancellationTokenSource cancellationTokenSource = new();
+            if (Currencies.Count <= 2)
+            {
+                string text = "You must have minimum of two currencies";
+                var toast = Toast.Make(text);
+
+                await toast.Show(cancellationTokenSource.Token);
+            }
+            else if (item is not null && item is Currency currency)
+            {
+                Currencies.Remove(currency);
+
+                // save data
+                await currencyService.SetSelectedCurrencies([.. Currencies]);
+            }
+        }        
     }
 }
