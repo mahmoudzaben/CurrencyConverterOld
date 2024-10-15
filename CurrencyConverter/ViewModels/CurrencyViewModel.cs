@@ -9,24 +9,22 @@ namespace CurrencyConverter.ViewModels
 {
     public partial class CurrencyViewModel : BaseViewModel, IQueryAttributable
     {
-        private bool isSelectionChanges = false;
+        private bool isSelectionChanged = false;
+        private bool ignoreSelectedChanges = false;
         private readonly CurrencyService currencyService;
         private List<object> previousSelectedCurrencies = [];
         private List<Currency>? currencyCompleteList = [];
+
         public ObservableCollection<CurrencyGroup> Currencies { get; } = [];
         public ObservableCollection<object> SelectedCurrencies { get; } = [];
 
         [ObservableProperty]
         string searchText = String.Empty;
 
-        [ObservableProperty]
-        bool ignoreSelectedChanges = false;
-
         public CurrencyViewModel(CurrencyService currencyService)
         {
             Title = "Select currency";
             this.currencyService = currencyService;
-            SelectedCurrencies.CollectionChanged += OnCollectionChanged;
             _ = GetCurrenciesAsync();
         }
 
@@ -87,22 +85,9 @@ namespace CurrencyConverter.ViewModels
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
         {
-            IgnoreSelectedChanges = true;
             try
             {
-                
-                var qr = query["SelectedCurrencies"];
-                if (qr is null)                     
-                {
-                    Debug.WriteLine("is null");
-                    return; 
-                }
-                else
-                {
-                    Debug.WriteLine("is not null");
-                    return;
-                }
-
+                ignoreSelectedChanges = true;
                 if (query["SelectedCurrencies"] is ObservableCollection<Currency> selectedItems)
                 {
                     SelectedCurrencies.Clear();
@@ -116,22 +101,22 @@ namespace CurrencyConverter.ViewModels
             }
             finally
             {
-                IgnoreSelectedChanges = false;
+                ignoreSelectedChanges = false;
             }
         }
 
         // We don't need this function if we are passing selected items between pages.
         // it's only for the a tutorial to show the different ways to pass data. 
-        async Task GetSelectedCurrenciesAsync()
-        {
-            var selectedCurrencies = await currencyService.GetSelectedCurrenciesAsync();
-            SelectedCurrencies.Clear();
+        //async Task GetSelectedCurrenciesAsync()
+        //{
+        //    var selectedCurrencies = await currencyService.GetSelectedCurrenciesAsync();
+        //    SelectedCurrencies.Clear();
 
-            foreach (var currency in selectedCurrencies)
-            {
-                SelectedCurrencies.Add(currency);
-            }
-        }
+        //    foreach (var currency in selectedCurrencies)
+        //    {
+        //        SelectedCurrencies.Add(currency);
+        //    }
+        //}
 
         private void GetFilteredCurrencies(string value)
         {
@@ -156,88 +141,61 @@ namespace CurrencyConverter.ViewModels
             {
                 Currencies.Add(new CurrencyGroup(group.Key, new(group.Value)));
             }
-        }
-
-        void SaveSelectedCurrencies(List<Currency> value)
-        {
-             _ = currencyService.SetSelectedCurrencies(value);
-        }
+        }     
 
         partial void OnSearchTextChanged(string value)
         {
             GetFilteredCurrencies(value);
         }
 
-        void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        {  
-            if (IgnoreSelectedChanges) return;
+        [RelayCommand]
+        async Task GoBack()
+        {           
+            await Shell.Current.GoToAsync("..");
+        }
 
-            if (e.NewItems != null && e.NewItems.Count >= 2)            
+        [RelayCommand]
+        private void SelectionChanged(SelectionChangedEventArgs e)
+        {
+            if (ignoreSelectedChanges) { return; }
+
+            if (SelectedCurrencies.Count >= 2)
             {
-                 SaveSelectedCurrencies((List<Currency>)e.NewItems);
+                previousSelectedCurrencies = [.. SelectedCurrencies];
+                isSelectionChanged = true;
+
+                //List<Currency> saveList = [];
+                //foreach (var obj in SelectedCurrencies) { saveList.Add((Currency)obj); }
+                
+                //await currencyService.SetSelectedCurrencies(saveList);
             }
-            else if(e.OldItems != null )
+            else
             {
-                List<object> selectedItems = (List<object>)e.OldItems;
-                IgnoreSelectedChanges = true;
                 try
                 {
+                    ignoreSelectedChanges = true;
                     SelectedCurrencies.Clear();
-                    foreach (var item in selectedItems)
+                    foreach (var item in previousSelectedCurrencies)
                     {
                         SelectedCurrencies.Add(item);
                     }
                 }
                 finally
                 {
-                    IgnoreSelectedChanges = false;
+                    ignoreSelectedChanges = false;
                 }
             }
         }
 
         [RelayCommand]
-        private void Back()
+        async Task NavigatingFrom()
         {
-            Debug.WriteLine("Back button pressed");
-        }
+            if (!isSelectionChanged) { return; }
 
-        [RelayCommand]
-        private void SelectionChanged()
-        {
-            if (IgnoreSelectedChanges) return;
-
-            IgnoreSelectedChanges = true;
-            try
-            {
-                if (SelectedCurrencies.Count >= 2)
-                {
-                    List<Currency> saveList = [];
-                    foreach (var obj in SelectedCurrencies) { saveList.Add((Currency)obj); }
-                    previousSelectedCurrencies = [.. SelectedCurrencies];
-                    SaveSelectedCurrencies(saveList);
-                }
-                else 
-                {
-                    IgnoreSelectedChanges = true;
-                    try
-                    {
-                        SelectedCurrencies.Clear();
-                        foreach (var item in previousSelectedCurrencies)
-                        {
-                            SelectedCurrencies.Add(item);
-                        }
-                    }
-                    finally
-                    {
-                        IgnoreSelectedChanges = false;
-                    }
-                }                
-            }
-            finally
-            {
-                IgnoreSelectedChanges = false;
-            }
-           
+            List<Currency> saveList = [];
+            foreach (var obj in SelectedCurrencies) { saveList.Add((Currency)obj); }
+            await currencyService.SetSelectedCurrencies(saveList);
+            isSelectionChanged = false;
         }
     }
 }

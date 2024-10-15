@@ -9,4 +9,15 @@ public partial class CurrencyPage : ContentPage
 		InitializeComponent();
 		BindingContext = viewModel;
 	}
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is CurrencyViewModel viewModel)
+        {
+            var command = viewModel.GoBackCommand;
+            command.Execute(this);
+        }
+
+        return base.OnBackButtonPressed();
+    }
 }

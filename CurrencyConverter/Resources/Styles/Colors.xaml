@@ -12,7 +12,7 @@
     <Color x:Key="Secondary">#DFD8F7</Color>
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>
-
+  
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>
@@ -42,4 +42,136 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!--file location
+    \Users\USER_NAME\AppData\Local\Android\Sdk\platforms\android-34\data\res\values\colors.xml-->
+
+    <!--Primary-->
+    <Color x:Key="AndroidPrimaryLight">#445E91</Color>
+    <Color x:Key="AndroidOnPrimaryLight">#FFFFFF</Color>
+    <Color x:Key="AndroidPrimaryContainerLight">#D8E2FF</Color>
+    <Color x:Key="AndroidOnPrimaryContainerLight">#001A41</Color>
+
+    <Color x:Key="AndroidPrimaryDark">#ADC6FF</Color>
+    <Color x:Key="AndroidOnPrimaryDark">#102F60</Color>
+    <Color x:Key="AndroidPrimaryContainerDark">#2B4678</Color>
+    <Color x:Key="AndroidOnPrimaryContainerDark">#D8E2FF</Color>
+    
+    
+    <!--Secondary-->
+    <Color x:Key="AndroidSecondaryLight">#575E71</Color>
+    <Color x:Key="AndroidOnSecondaryLight">#FFFFFF</Color>
+    <Color x:Key="AndroidSecondaryContainerLight">#DBE2F9</Color>
+    <Color x:Key="AndroidOnSecondaryContainerLight">#141B2C</Color>
+
+    <Color x:Key="AndroidSecondaryDark">#BFC6DC</Color>
+    <Color x:Key="AndroidOnSecondaryDark">#293041</Color>
+    <Color x:Key="AndroidSecondaryContainerDark">#3F4759</Color>
+    <Color x:Key="AndroidOnSecondaryContainerDark">#DBE2F9</Color>
+
+    <!--Tertiary-->
+    <Color x:Key="AndroidTertiaryLight">#715573</Color>
+    <Color x:Key="AndroidOnTertiaryLight">#FFFFFF</Color>
+    <Color x:Key="AndroidTertiaryContainerLight">#FBD7FC</Color>
+    <Color x:Key="AndroidOnTertiaryContainerLight">#29132D</Color>
+
+    <Color x:Key="AndroidTertiaryDark">#DEBCDF</Color>
+    <Color x:Key="AndroidOnTertiaryDark">#402843</Color>
+    <Color x:Key="AndroidTertiaryContainerDark">#583E5B</Color>
+    <Color x:Key="AndroidOnTertiaryContainerDark">#FBD7FC</Color>
+
+    <!--Error-->
+    <Color x:Key="AndroidErrorLight">#C00003</Color>
+    <Color x:Key="AndroidOnErrorLight">#FFFFFF</Color>
+    <Color x:Key="AndroidErrorContainerLight">#FFDAD5</Color>
+    <Color x:Key="AndroidOnErrorContainerLight">#410000</Color>
+
+    <Color x:Key="AndroidErrorDark">#FFB4A8</Color>
+    <Color x:Key="AndroidOnErrorDark">#690001</Color>
+    <Color x:Key="AndroidErrorContainerDark">#930001</Color>
+    <Color x:Key="AndroidOnErrorContainerDark">#FFDAD5</Color>
+
+    <!--Background-->
+    <Color x:Key="AndroidBackgroundLight">#FAF9FD</Color>
+    <Color x:Key="AndroidOnBackgroundLight">#1B1B1F</Color>
+    
+    <Color x:Key="AndroidBackgroundDark">#121316</Color>
+    <Color x:Key="AndroidOnBackgroundDark">#E3E2E6</Color>
+
+    <!--Surface-->
+    <Color x:Key="AndroidSurfaceLight">#FAF9FD</Color>
+    <Color x:Key="AndroidOnSurfaceLight">#1B1B1F</Color>
+    <Color x:Key="AndroidSurfaceContainerLowLight">#F5F3F7</Color>
+    <Color x:Key="AndroidSurfaceContainerLowestLight">#FFFFFF</Color>
+    <Color x:Key="AndroidSurfaceContainerLight">#EFEDF1</Color>
+    <Color x:Key="AndroidSurfaceContainerHighLight">#E9E7EC</Color>
+    <Color x:Key="AndroidSurfaceContainerHighestLight">#E3E2E6</Color>
+    <Color x:Key="AndroidSurfaceVariantLight">#E1E2EC</Color>
+    <Color x:Key="AndroidOnSurfaceVariantLight">#44474F</Color>
+
+    <Color x:Key="AndroidSurfaceDark">#121316</Color>
+    <Color x:Key="AndroidOnSurfaceDark">#E3E2E6</Color>
+    <Color x:Key="AndroidSurfaceContainerLowDark">#1B1B1F</Color>
+    <Color x:Key="AndroidSurfaceContainerLowestDark">#0D0E11</Color>
+    <Color x:Key="AndroidSurfaceContainerDark">#1F1F23</Color>
+    <Color x:Key="AndroidSurfaceContainerHighDark">#292A2D</Color>
+    <Color x:Key="AndroidSurfaceContainerHighestDark">#343538</Color>
+    <Color x:Key="AndroidSurfaceVariantDark">#44474F</Color>
+    <Color x:Key="AndroidOnSurfaceVariantDark">#C4C6D0</Color>
+
+    <!--Bright and Dim surface-->
+    <Color x:Key="AndroidSurfaceBrightLight">#FAF9FD</Color>
+    <Color x:Key="AndroidSurfaceDimLight">#DBD9DD</Color>
+
+    <Color x:Key="AndroidSurfaceBrightDark">#38393C</Color>
+    <Color x:Key="AndroidSurfaceDimDark">#121316</Color>
+
+    <!--Outline-->
+    <Color x:Key="AndroidOutlineLight">#72747D</Color>
+    <Color x:Key="AndroidOutlineVariantLight">#C4C7C5</Color>
+
+    <Color x:Key="AndroidOutlineDark">#72747D</Color>
+    <Color x:Key="AndroidOutlineVariantDark">#444746</Color>
+
+    <!--Fixed-->
+    <Color x:Key="AndroidPrimaryFixed">#D8E2FF</Color>
+    <Color x:Key="AndroidPrimaryFixedDim">#ADC6FF</Color>
+    <Color x:Key="AndroidOnPrimaryFixed">#001A41</Color>
+    <Color x:Key="AndroidOnPrimaryFixedVariant">#2B4678</Color>
+    <Color x:Key="AndroidSecondaryFixed">#DBE2F9</Color>
+    <Color x:Key="AndroidSecondaryFixedDim">#BFC6DC</Color>
+    <Color x:Key="AndroidOnSecondaryFixed">#141B2C</Color>
+    <Color x:Key="AndroidOnSecondaryFixedVariant">#3F4759</Color>
+    <Color x:Key="AndroidTertiaryFixed">#FBD7FC</Color>
+    <Color x:Key="AndroidTertiaryFixedDim">#DEBCDF</Color>
+    <Color x:Key="AndroidOnTertiaryFixed">#29132D</Color>
+    <Color x:Key="AndroidOnTertiaryFixedVariant">#583E5B</Color>
+    
+    <Color x:Key="AndroidControlActivatedLight">#D8E2FF</Color>
+    <Color x:Key="AndroidControlNormalLight">#44474F</Color>
+    <Color x:Key="AndroidControlHighlightLight">#1F0000</Color>
+    <Color x:Key="AndroidTextPrimaryInverseLight">#E3E2E6</Color>
+    <Color x:Key="AndroidTextSecondaryAndTertiaryInverseLight">#C4C6D0</Color>
+    <Color x:Key="AndroidTextPrimaryInverseDisableOnlyLight">#E3E2E6</Color>
+    <Color x:Key="AndroidTextSecondaryAndTertiaryInverseDisabledLight">#E3E2E6</Color>
+    <Color x:Key="AndroidTextHintInverseLight">#E3E2E6</Color>
+    <Color x:Key="AndroidPaletteKeyColorPrimaryLight">#5D77AC</Color>
+    <Color x:Key="AndroidPaletteKeyColorSecondaryLight">#6C7488</Color>
+    <Color x:Key="AndroidPaletteKeyColorTertiaryLight">#907292</Color>
+    <Color x:Key="AndroidPaletteKeyColorNeutralLight">#838387</Color>
+    <Color x:Key="AndroidPaletteKeyColorNeutralVariantLight">#777982</Color>
+    
+    <Color x:Key="AndroidControlActivatedDark">#2B4678</Color>
+    <Color x:Key="AndroidControlNormalDark">#C4C6D0</Color>
+    <Color x:Key="AndroidControlHighlightDark">#33FFFF</Color>
+    <Color x:Key="AndroidTextPrimaryInverseDark">#1B1B1F</Color>
+    <Color x:Key="AndroidTextSecondaryAndTertiaryInverseDark">#44474F</Color>
+    <Color x:Key="AndroidTextPrimaryInverseDisableOnlyDark">#1B1B1F</Color>
+    <Color x:Key="AndroidTextSecondaryAndTertiaryInverseDisabledDark">#1B1B1F</Color>
+    <Color x:Key="AndroidTextHintInverseDark">#1B1B1F</Color>
+    <Color x:Key="AndroidPaletteKeyColorPrimaryDark">#5D77AC</Color>
+    <Color x:Key="AndroidPaletteKeyColorSecondaryDark">#6C7488</Color>
+    <Color x:Key="AndroidPaletteKeyColorTertiaryDark">#907292</Color>
+    <Color x:Key="AndroidPaletteKeyColorNeutralDark">#838387</Color>
+    <Color x:Key="AndroidPaletteKeyColorNeutralVariantDark">#777982</Color>
 </ResourceDictionary>

@@ -10,7 +10,7 @@ public partial class ConvertPage : ContentPage
 		BindingContext = viewModel;
 	}
 
-    private void MidMaketTapped(object sender, TappedEventArgs e)
+    private void MidMarketTapped(object sender, TappedEventArgs e)
     {
         MidMarketPopup popup = new();
 		this.ShowPopup(popup);       

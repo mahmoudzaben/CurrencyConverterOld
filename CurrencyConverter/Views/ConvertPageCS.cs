@@ -1,5 +1,7 @@
+using CommunityToolkit.Maui.Extensions;
 using CommunityToolkit.Maui.Markup;
 using CommunityToolkit.Maui.Views;
+using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Shapes;
 using static CommunityToolkit.Maui.Markup.GridRowsColumns;
 
@@ -14,11 +16,13 @@ public class ConvertPageCS : BasePageCS //ContentPage
         BindingContext = viewModel;
         //Title = viewModel.Title;
         //this.Bind(TitleProperty, nameof(ConvertViewModel.Title));
-        this.Bind(TitleProperty, getter: static (ConvertViewModel ViewModels) => ViewModels.Title);
+        this.Bind(TitleProperty, getter: static (ConvertViewModel ViewModels) => ViewModels.Title);        
     }
 
     public override void Build()
     {
+        // Android Surface Light and Dark
+        this.SetAppThemeColor(BackgroundColorProperty, Color.FromArgb("#FAF9FD"), Color.FromArgb("#121316"));
         Content = new CollectionView()
         {
             SelectionMode = SelectionMode.Single,
@@ -27,7 +31,7 @@ public class ConvertPageCS : BasePageCS //ContentPage
                 ItemSpacing = 7
             }
         }
-        .Assign(out CollectionView collectionView)
+        .Assign(out CollectionView ratesCollectionView)
         .Bind(SelectableItemsView.SelectedItemProperty, nameof(ConvertViewModel.SelectedCurrency))
         .Bind(ItemsView.ItemsSourceProperty, nameof(ConvertViewModel.Currencies))
         .ItemTemplate(new DataTemplate(() => new Border()
@@ -35,71 +39,94 @@ public class ConvertPageCS : BasePageCS //ContentPage
             Style = new Style<Border>()
             .Add(VisualStateManager.VisualStateGroupsProperty, SelectedStateGroups),
             StrokeShape = new RoundRectangle() { CornerRadius = 8 },
-            Content = new Grid()
+            Content = new SwipeView()
             {
-                HeightRequest = 66,
-                ColumnDefinitions = Columns.Define(
-                    (Column.Flag, 46),
-                    (Column.Code, 40),
-                    (Column.Content, Star),
-                    (Column.Separator, 3),
-                    (Column.Button, 40)),
-
-                Children =
-                {
-                    new Border()
+                RightItems =
+                [
+                    new SwipeItem()
                     {
-                        StrokeShape = new RoundRectangle() { CornerRadius = 12 },
-                        Content = new Image().Bind(Image.SourceProperty, nameof(Currency.Image))
-                    }
-                    .Start()
-                    .Margin(new Thickness(16,0,0,4))
-                    .Height(24)
-                    .Width(24)
-                    .Column(Column.Flag),
-
-                    new Label()
-                    .Bind(Label.TextProperty, nameof(Currency.Code))
-                    .CenterVertical()
-                    .Margin(new Thickness(8,0,0,4))
-                    .FontSize(14)
-                    .Column(Column.Code),
-
-                    new VerticalStackLayout()
-                    {
-                        Spacing = 3,
-                        Children =
+                        IconImageSource = new FontImageSource()
                         {
-                            new Label()
-                            .Text("€ 12.40 ")
-                            .End()
-                            .FontSize(16)
-                            .Bold(),
-
-                            new Label()
-                            .Text("1 USD = 0.9304 EUR")
-                            .End()
-                            .AppThemeColorBinding(Label.TextColorProperty, Colors.SlateGray, Colors.SlateGray)
-                            .FontSize(14)
+                            Glyph = Helpers.MaterialIcons.Delete,
+                            FontFamily = "MaterialIconsOutlined",
+                            Size = 20.0,
+                            Color = Colors.White
                         }
                     }
-                    .Padding(8,0)
-                    .CenterVertical()
-                    .Column(Column.Content),
-
-                    new BoxView()
+                    .Text("Delete")
+                    .AppThemeBinding(SwipeItem.BackgroundColorProperty, Colors.Crimson, Colors.Crimson)
+                    .BindCommand(static (ConvertViewModel vm) => vm.DeleteCurrencyCommand)
+                ],
+                Content = new Border()
+                {
+                    StrokeShape = new RoundRectangle() { CornerRadius = 8 },
+                    Content = new Grid()
                     {
-                        Color = Colors.Gainsboro,
-                    }
-                    .Width(1)
-                    .Column(Column.Separator),
+                        HeightRequest = 66,
+                        ColumnDefinitions = Columns.Define(
+                        (Column.Flag, 46),
+                        (Column.Code, 40),
+                        (Column.Content, Star),
+                        (Column.Separator, 3),
+                        (Column.Button, 40)),
 
-                    new ImageButton()
-                    {
-                        Source = "more_vert"                                              
+                        Children =
+                        {
+                            new Border()
+                            {
+                                StrokeShape = new RoundRectangle() { CornerRadius = 12 },
+                                Content = new Image().Bind(Image.SourceProperty, nameof(Currency.Image))
+                            }
+                            .Start()
+                            .Margin(new Thickness(16,0,0,4))
+                            .Height(24)
+                            .Width(24)
+                            .Column(Column.Flag),
+
+                            new Label()
+                            .Bind(Label.TextProperty, nameof(Currency.Code))
+                            .CenterVertical()
+                            .Margin(new Thickness(8,0,0,4))
+                            .FontSize(14)
+                            .Column(Column.Code),
+
+                            new VerticalStackLayout()
+                            {
+                                Spacing = 3,
+                                Children =
+                                {
+                                    new Label()
+                                    .Text("€ 12.40 ")
+                                    .End()
+                                    .FontSize(16)
+                                    .Bold(),
+
+                                    new Label()
+                                    .Text("1 USD = 0.9304 EUR")
+                                    .End()
+                                    .AppThemeColorBinding(Label.TextColorProperty, Colors.SlateGray, Colors.SlateGray)
+                                    .FontSize(14)
+                                }
+                            }
+                            .Padding(8,0)
+                            .CenterVertical()
+                            .Column(Column.Content),
+
+                            new BoxView()
+                            {
+                                Color = Colors.Gainsboro,
+                            }
+                            .Width(1)
+                            .Column(Column.Separator),
+
+                            new ImageButton()
+                            {
+                                Source = "more_vert"
+                            }
+                            .Center()
+                            .Column(Column.Button),
+                        }
                     }
-                    .Center()
-                    .Column(Column.Button),
                 }
             }
         }
@@ -108,7 +135,8 @@ public class ConvertPageCS : BasePageCS //ContentPage
         .Margin(16, 0)
         ));
 
-        collectionView.Header = new HorizontalStackLayout()
+        #region Header
+        ratesCollectionView.Header = new HorizontalStackLayout()
         {
             Children =
             {
@@ -132,8 +160,10 @@ public class ConvertPageCS : BasePageCS //ContentPage
         }
         .Margin(20, 0)
         .Height(40);
+        #endregion
 
-        collectionView.Footer = new Grid()
+        #region Footer
+        ratesCollectionView.Footer = new Grid()
         {
             ColumnDefinitions = Columns.Define(Star, Star),
             Children =
@@ -141,7 +171,7 @@ public class ConvertPageCS : BasePageCS //ContentPage
                 new Button()
                 {
                     ContentLayout = new Button.ButtonContentLayout(Button.ButtonContentLayout.ImagePosition.Left , 8),
-                    ImageSource = new FontImageSource() 
+                    ImageSource = new FontImageSource()
                     {
                         Glyph = Helpers.MaterialIcons.Add,
                         FontFamily = "MaterialIconsOutlined",
@@ -150,14 +180,14 @@ public class ConvertPageCS : BasePageCS //ContentPage
                         FontAutoScalingEnabled = false,
                     }
                 }
-                .Bind(Button.CommandProperty, 
+                .Bind(Button.CommandProperty,
                     getter: static (ConvertViewModel vm) => vm.GoToCurrenciesCommand)
                 .Padding(18, 0)
                 .Text("Add currency")
                 .AppThemeBinding(Button.TextColorProperty, Colors.RoyalBlue, Colors.RoyalBlue)
                 .Font(bold: true)
                 .AppThemeBinding(Button.BackgroundColorProperty, Colors.AliceBlue, Colors.AliceBlue)
-                .Start()                
+                .Start()
                 .Column(0),
 
                 new HorizontalStackLayout()
@@ -177,7 +207,7 @@ public class ConvertPageCS : BasePageCS //ContentPage
                         .CenterVertical(),
                     }
                 }
-                .TapGesture(onTapped: () => 
+                .TapGesture(onTapped: () =>
                 {
                     var popup = new MidMarketPopup();
                     this.ShowPopup(popup);
@@ -186,9 +216,11 @@ public class ConvertPageCS : BasePageCS //ContentPage
                 .Column(1),
             }
         }
-        .Paddings(16, 0, 16, 30);
+       .Paddings(16, 0, 16, 30); 
+        #endregion
     }
 
+    
     private VisualStateGroupList SelectedStateGroups { get; } =
     [
         new VisualStateGroup()

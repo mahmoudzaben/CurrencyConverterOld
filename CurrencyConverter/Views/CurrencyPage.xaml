@@ -8,18 +8,11 @@
              xmlns:helper="clr-namespace:CurrencyConverter.Helpers"
              x:DataType="viewmodels:CurrencyViewModel" >    
     <Shell.BackButtonBehavior>
-        <BackButtonBehavior Command="{Binding BackCommand}">
-            <BackButtonBehavior.IconOverride>
-                <FontImageSource Glyph="{x:Static helper:MaterialIcons.ArrowBack}"
-                                 FontFamily="MaterialIconsOutlined"   
-                                 Color="Blue"/>
-
-            </BackButtonBehavior.IconOverride>
-        </BackButtonBehavior>
-        <!--<BackButtonBehavior  IsVisible="False"  />-->
+        <BackButtonBehavior Command="{Binding GoBackCommand}"/>
+        <!--<BackButtonBehavior  IsVisible="False" />-->
     </Shell.BackButtonBehavior>
     <Shell.TitleView>
-        <Grid>
+        <Grid ColumnDefinitions="*,60">
             <Label Text="{Binding Title}" 
                    FontSize="20"
                    FontAttributes="Bold"
@@ -27,7 +20,12 @@
                    VerticalOptions="Center"/>            
         </Grid>
     </Shell.TitleView>
+    
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior EventName="NavigatingFrom" 
+                                        Command="{Binding NavigatingFromCommand}" />        
 
+    </ContentPage.Behaviors>
     <ContentPage.Resources>
     <Style x:Key="CurrencySelectionStyle" TargetType="Grid" >
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -65,16 +63,16 @@
                         ItemsSource="{Binding Currencies}"
                         Grid.Row="1"
                         IsGrouped="True"
-                        SelectionMode="Multiple" >
-            <!--SelectedItems="{Binding SelectedCurrencies}" 
-                        SelectionChangedCommand="{Binding SelectionChangedCommand}">-->
+                        SelectionMode="Multiple" 
+                        SelectedItems="{Binding SelectedCurrencies}" >
+            <!--SelectionChangedCommand="{Binding SelectionChangedCommand}">-->
 
-            <!--<CollectionView.Behaviors>
+            <CollectionView.Behaviors>
                 <toolkit:EventToCommandBehavior   
                     x:TypeArguments="SelectionChangedEventArgs"                    
                     EventName="SelectionChanged"
                     Command="{Binding SelectionChangedCommand}" />
-            </CollectionView.Behaviors>-->
+            </CollectionView.Behaviors>
             <CollectionView.GroupHeaderTemplate>
                 <DataTemplate x:DataType="model:CurrencyGroup">
                     <HorizontalStackLayout Padding="30,8">

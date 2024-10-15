@@ -9,7 +9,7 @@
 
     <ShellContent
         Title="Home"        
-        ContentTemplate="{DataTemplate views:ConvertPage}"
+        ContentTemplate="{DataTemplate views:ConvertPageCS}"
         Route="MainPage" />
 
 </Shell>

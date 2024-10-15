@@ -80,6 +80,12 @@ namespace CurrencyConverter.ViewModels
                 // save data
                 await currencyService.SetSelectedCurrencies([.. Currencies]);
             }
-        }        
+        }
+
+        [RelayCommand]
+        async Task NavigatedTo()
+        {
+            await GetSelectedCurrenciesAsync();
+        }
     }
 }

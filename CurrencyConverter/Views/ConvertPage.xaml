@@ -16,6 +16,11 @@
                    VerticalOptions="Center"/>
         </Grid>
     </Shell.TitleView>
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior 
+            EventName="NavigatedTo" 
+            Command="{Binding NavigatedToCommand}" />
+    </ContentPage.Behaviors>
     <ContentPage.Resources>
         <Style x:Key="ConvertSelectionStyle"  TargetType="Border">
             <Setter Property="VisualStateManager.VisualStateGroups">
@@ -162,7 +167,7 @@
                                        Spacing="4"
                                        HorizontalOptions="End">
                     <HorizontalStackLayout.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="MidMaketTapped" />
+                        <TapGestureRecognizer Tapped="MidMarketTapped" />
                     </HorizontalStackLayout.GestureRecognizers>
                     <Label Text="Mid-market rates" 
                            TextColor="SlateGray"
